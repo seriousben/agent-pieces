@@ -1,6 +1,6 @@
 # mdsplit
 
-Splits long markdown into chunks that fit a byte limit without breaking code fences, tables, or headings, taken from a coding harness built for long sessions.
+Splits long markdown into chunks that fit a byte limit without breaking code fences, tables, or headings.
 
 ## Split markdown to a byte limit
 
