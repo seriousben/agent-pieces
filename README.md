@@ -6,6 +6,7 @@ Parts of my coding agent harness, shared for inspiration and reuse.
 
 - [toolsearch](toolsearch): a zero-dependency BM25 ranker for an agent's tools.
 - [mdsplit](mdsplit): splits long markdown into chunks that fit a byte limit without breaking code fences, tables, or headings.
+- [wif](wif): signs OIDC tokens and exchanges them for Google Cloud access tokens without a cloud SDK.
 
 ## JavaScript
 
