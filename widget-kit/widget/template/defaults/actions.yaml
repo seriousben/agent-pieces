@@ -1,0 +1,17 @@
+# actions: a list of labeled actions. Returns which action was clicked.
+params:
+  - name: title
+    required: true
+    description: the prompt, shown as the header
+  - name: body
+    required: false
+    default: ""
+    description: optional context for the actions
+  - name: actions
+    required: true
+    description: the list of action labels (a YAML/JSON list of strings)
+spec:
+  kind: actions
+  title: "{{title}}"
+  body: "{{body}}"
+  actions: "{{actions}}"

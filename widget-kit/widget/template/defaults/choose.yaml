@@ -1,0 +1,17 @@
+# choose: pick one from a list of options. Returns {choice}.
+params:
+  - name: title
+    required: true
+    description: the prompt, shown as the header
+  - name: body
+    required: false
+    default: ""
+    description: optional context for the choice
+  - name: options
+    required: true
+    description: the list of options to pick from. An entry is a string, or {value, label, description, recommended}
+spec:
+  kind: choose
+  title: "{{title}}"
+  body: "{{body}}"
+  options: "{{options}}"

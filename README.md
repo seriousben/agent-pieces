@@ -10,6 +10,7 @@ Parts of my coding agent harness, shared for inspiration and reuse.
 - [activity](activity): tracks an agent's live state and renders status lines for different user interfaces.
 - [textcut](textcut): truncates text by terminal cell width without cutting a character or counting ANSI escape codes.
 - [memgit](memgit): syncs a git repository through an encrypted object store, and serves it over git's remote helper and HTTP protocols.
+- [widget-kit](widget-kit): declarative widget specs, answer validation, a browser form kit, and answer tokens bound to one widget and session.
 
 ## JavaScript
 

@@ -1,0 +1,12 @@
+# notice: a titled message or info panel. Display only; returns an empty response.
+params:
+  - name: title
+    required: true
+    description: the panel header
+  - name: body
+    required: true
+    description: the message text
+spec:
+  kind: notice
+  title: "{{title}}"
+  body: "{{body}}"

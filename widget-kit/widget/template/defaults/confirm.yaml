@@ -1,0 +1,27 @@
+# confirm: context text with confirm / cancel buttons. Returns {choice}.
+params:
+  - name: title
+    required: true
+    description: the question or decision, shown as the header
+  - name: body
+    required: true
+    description: context for the decision (say why)
+  - name: confirm
+    required: false
+    default: Confirm
+    description: label for the confirm button
+  - name: cancel
+    required: false
+    default: Cancel
+    description: label for the cancel button
+  - name: destructive
+    required: false
+    default: false
+    description: true when confirming destroys something (the surface styles it as dangerous)
+spec:
+  kind: confirm
+  title: "{{title}}"
+  body: "{{body}}"
+  confirm: "{{confirm}}"
+  cancel: "{{cancel}}"
+  destructive: "{{destructive}}"

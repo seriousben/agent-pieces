@@ -1,0 +1,27 @@
+# review: a key-value summary with confirm / cancel. Returns {choice}.
+params:
+  - name: title
+    required: true
+    description: the header for the summary
+  - name: body
+    required: false
+    default: ""
+    description: optional context above the summary
+  - name: items
+    required: true
+    description: the summary rows (a list of {label, value} objects)
+  - name: confirm
+    required: false
+    default: Confirm
+    description: label for the confirm button
+  - name: cancel
+    required: false
+    default: Cancel
+    description: label for the cancel button
+spec:
+  kind: review
+  title: "{{title}}"
+  body: "{{body}}"
+  items: "{{items}}"
+  confirm: "{{confirm}}"
+  cancel: "{{cancel}}"

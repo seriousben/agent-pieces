@@ -1,0 +1,185 @@
+/* Widget kit styles: minimal, system fonts, responsive single column,
+   light/dark safe (color-scheme + currentColor). The accent is a teal. */
+:root {
+  color-scheme: light dark;
+  --w-accent: #2A9D8F;
+  --w-danger: #c0392b;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  margin: 0 auto; padding: 1.5rem 1rem; max-width: 40rem;
+  line-height: 1.45;
+}
+
+/* headings + prompt */
+.w-title { font-size: 1.25rem; margin: 0 0 .5rem; }
+.w-prompt { color: inherit; opacity: .75; margin: 0 0 1.25rem; }
+
+/* fields */
+.w-form { display: block; }
+.w-field { margin: 0 0 1.1rem; }
+.w-label { display: block; font-weight: 600; margin-bottom: .3rem; }
+.w-req { color: var(--w-danger); }
+.w-desc { font-size: .85rem; opacity: .7; margin: .1rem 0 .35rem; }
+.w-hint { font-size: .78rem; opacity: .55; margin: .3rem 0 0; }
+.w-err { color: var(--w-danger); font-size: .85rem; min-height: 1em; margin: .3rem 0 0; }
+.w-loading { opacity: .7; }
+
+input[type="text"], input[type="email"], input[type="url"], input[type="number"],
+input[type="date"], input[type="datetime-local"], select, textarea {
+  width: 100%; padding: .5rem .65rem;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 8px; background: transparent; color: inherit; font: inherit;
+}
+textarea { resize: vertical; }
+
+/* visible focus states use the accent */
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--w-accent);
+  outline-offset: 1px;
+  border-color: var(--w-accent);
+}
+.w-submit:focus-visible {
+  outline: 2px solid var(--w-accent);
+  outline-offset: 2px;
+}
+
+/* choice groups */
+.w-radios, .w-multi, .w-bool { display: flex; flex-direction: column; gap: .35rem; }
+.w-radio, .w-check { display: flex; align-items: center; gap: .5rem; font-weight: 400; }
+
+/* submit bar + button */
+.w-submitbar { display: flex; align-items: center; gap: .8rem; margin-top: 1.5rem; }
+.w-submit {
+  padding: .55rem 1.5rem; border: none; border-radius: 8px; font: inherit;
+  font-weight: 600; cursor: pointer; background: var(--w-accent); color: #fff;
+}
+.w-submit:hover:not(:disabled) { filter: brightness(1.05); }
+.w-submit:disabled { opacity: .55; cursor: default; }
+.w-status { font-size: .9rem; opacity: .8; }
+
+/* centered card for terminal states: success, ended, not found, errors */
+.w-message {
+  max-width: 26rem;
+  margin: 3.5rem auto 0;
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 12px;
+}
+.w-message-icon {
+  font-size: 2rem; line-height: 1;
+  color: var(--w-accent);
+  margin-bottom: .5rem;
+}
+.w-message-title { font-size: 1.2rem; margin: 0 0 .5rem; }
+.w-message-body { opacity: .75; margin: 0 0 1.25rem; }
+.w-message .w-submit { display: inline-block; }
+
+/* ---- catalog kinds (notice, confirm, choose, actions, review, checklist) ----
+   Reuses the form tokens: teal accent, spacing, focus, light/dark. The
+   secondary variant is an outline button for cancel and click-to-send lists. */
+
+/* body text: the context paragraph shared by every catalog kind */
+.w-body { margin: 0 0 1.25rem; white-space: pre-wrap; }
+
+/* button rows: a row by default, a column for option/action lists */
+.w-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.25rem; }
+.w-actions-col { flex-direction: column; align-items: stretch; }
+.w-actions-col .w-option { text-align: left; }
+
+/* secondary/outline button: cancel, and the choose/actions option buttons */
+.w-secondary {
+  background: transparent;
+  color: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+}
+.w-secondary:hover:not(:disabled) {
+  filter: none;
+  border-color: var(--w-accent);
+  background: color-mix(in srgb, var(--w-accent) 12%, transparent);
+}
+
+/* review key-value summary: read-only rows */
+.w-review-list {
+  margin: 0 0 .5rem;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.w-review-row {
+  display: flex;
+  gap: 1rem;
+  padding: .55rem .75rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+.w-review-row:first-child { border-top: none; }
+.w-review-label { margin: 0; font-weight: 600; flex: 0 0 40%; opacity: .85; }
+.w-review-value { margin: 0; flex: 1 1 auto; word-break: break-word; }
+
+/* checklist: checkbox rows with optional per-item selects */
+.w-check-list { display: flex; flex-direction: column; gap: .35rem; margin: 0 0 .5rem; }
+.w-check-row {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .4rem .6rem;
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: 8px;
+}
+.w-check-row.w-check-on {
+  border-color: var(--w-accent);
+  background: color-mix(in srgb, var(--w-accent) 8%, transparent);
+}
+.w-check-label { display: flex; align-items: center; gap: .5rem; flex: 1 1 auto; font-weight: 400; }
+.w-check-row select { max-width: 14rem; }
+
+/* ---- containers (stack, columns) ----
+   Compose child widgets with layout. stack is a vertical column; columns is a
+   wrapping row that collapses to stacked on narrow screens via flex-wrap plus
+   a per-child min-width (no JS). Children reuse the same theme tokens. Nested
+   containers indent slightly so the tree structure reads. */
+.w-container { display: flex; gap: 1.25rem; margin: 0 0 1rem; }
+.w-stack { flex-direction: column; }
+.w-columns { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+
+/* each column takes an equal share but never gets so narrow it is unusable;
+   below ~14rem of available width the row wraps and columns stack. */
+.w-columns > .w-child { flex: 1 1 14rem; min-width: 14rem; }
+.w-stack > .w-child { flex: 0 0 auto; }
+
+/* a child block: its own title/description sit above its body. Nested
+   containers get a subtle left rule and indent so depth is visible. */
+.w-child { min-width: 0; }
+.w-child > .w-container {
+  margin-top: .5rem;
+  padding-left: .9rem;
+  border-left: 2px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+.w-container-title { font-size: 1rem; margin: 0 0 .35rem; }
+.w-child-desc { color: inherit; opacity: .75; margin: 0 0 .6rem; }
+
+/* The free-text escape hatch and the deferral: the two answers a fixed list
+   cannot hold. Kept quiet so the declared choices stay the fast path. */
+.w-free {
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.w-free .w-free-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+/* Red is reserved for a destructive confirm; everything else is neutral. */
+.w-submit.w-danger {
+  background: #c62828;
+  border-color: #c62828;
+  color: #fff;
+}
