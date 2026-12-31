@@ -12,6 +12,7 @@ Parts of my coding agent harness, shared for inspiration and reuse.
 - [memgit](memgit): syncs a git repository through an encrypted object store, and serves it over git's remote helper and HTTP protocols.
 - [widget-kit](widget-kit): declarative widget specs, answer validation, a browser form kit, and answer tokens bound to one widget and session.
 - [skill](skill): loads Agent Skills from project, config and user tiers, resolves which copy of a name wins, and renders the prompt catalog.
+- [fileshare](fileshare): serves a file over a signed expiring link, with a deny-list policy for what may leave the machine.
 
 ## JavaScript
 
