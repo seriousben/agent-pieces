@@ -13,6 +13,7 @@ Parts of my coding agent harness, shared for inspiration and reuse.
 - [widget-kit](widget-kit): declarative widget specs, answer validation, a browser form kit, and answer tokens bound to one widget and session.
 - [skill](skill): loads Agent Skills from project, config and user tiers, resolves which copy of a name wins, and renders the prompt catalog.
 - [fileshare](fileshare): serves a file over a signed expiring link, with a deny-list policy for what may leave the machine.
+- [approval-sanitize](approval-sanitize): flattens untrusted text so it cannot forge a line, a label, or a terminal escape in an approval prompt.
 
 ## JavaScript
 
