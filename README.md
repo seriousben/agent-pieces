@@ -17,6 +17,7 @@ Parts of my coding agent harness, shared for inspiration and reuse.
 - [credential](credential): loads age-encrypted secrets with per-host injection strategies, and writes new ones as a plaintext policy beside a ciphertext value.
 - [imageutil](imageutil): fits an image to a vision model's dimension and payload limits, reading the format from its bytes.
 - [logging](logging): keeps recent log lines in memory, renders them into a fenced block a chat surface cannot break, and leaves a crashed run's last lines on disk for the next start.
+- [storage](storage): opens a SQLite database from numbered migration files, with one pinned connection and file locks that another open in the same process cannot drop.
 
 ## JavaScript
 
