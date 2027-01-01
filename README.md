@@ -15,6 +15,7 @@ Parts of my coding agent harness, shared for inspiration and reuse.
 - [fileshare](fileshare): serves a file over a signed expiring link, with a deny-list policy for what may leave the machine.
 - [approval-sanitize](approval-sanitize): flattens untrusted text so it cannot forge a line, a label, or a terminal escape in an approval prompt.
 - [credential](credential): loads age-encrypted secrets with per-host injection strategies, and writes new ones as a plaintext policy beside a ciphertext value.
+- [imageutil](imageutil): fits an image to a vision model's dimension and payload limits, reading the format from its bytes.
 
 ## JavaScript
 
