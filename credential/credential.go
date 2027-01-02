@@ -77,6 +77,10 @@ type Strategy struct {
 	// RedirectURI is the callback the server has on file. A fixed port, so the
 	// login binds the port the client registered rather than a new one.
 	RedirectURI string `yaml:"redirect_uri,omitempty"`
+	// LoopbackRedirect makes the sign-in present RedirectURI, a loopback address
+	// this host cannot receive: the person pastes the address their browser ended
+	// on instead, and the caller exchanges the code.
+	LoopbackRedirect bool `yaml:"loopback_redirect,omitempty"`
 }
 
 // JSONPatchOp is a single RFC 6902 JSON Patch operation.
@@ -541,10 +545,35 @@ func (s *Strategy) validate() error {
 			if err != nil || u.Host == "" {
 				return fmt.Errorf("oauth2: redirect_uri %q is not an absolute URL", s.RedirectURI)
 			}
+			if u.Fragment != "" {
+				// RFC 6749 §3.1.2: the redirection endpoint URI must not include a
+				// fragment component.
+				return fmt.Errorf("oauth2: redirect_uri %q must carry no fragment", s.RedirectURI)
+			}
+		}
+		if s.LoopbackRedirect {
+			if !isLoopbackRedirect(s.RedirectURI) {
+				return fmt.Errorf("oauth2: loopback_redirect needs a loopback redirect_uri, got %q", s.RedirectURI)
+			}
 		}
 	}
 
 	return nil
+}
+
+// isLoopbackRedirect reports whether raw is a loopback callback the sign-in can
+// present without listening: http on a loopback host, 127.0.0.1, ::1, or
+// localhost (RFC 8252 §7.3).
+func isLoopbackRedirect(raw string) bool {
+	u, err := url.Parse(raw)
+	if err != nil || u.Scheme != "http" || u.Path == "" || u.Fragment != "" {
+		return false
+	}
+	switch u.Hostname() {
+	case "127.0.0.1", "::1", "localhost":
+		return true
+	}
+	return false
 }
 
 // validateResourceURI checks the RFC 8707 indicator: absolute, http or https, no

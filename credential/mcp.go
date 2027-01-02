@@ -67,6 +67,9 @@ type MCPOAuth2Spec struct {
 	ClientMetadataDocument bool
 	// RedirectURI is the callback this client registered.
 	RedirectURI string
+	// LoopbackRedirect makes the sign-in present RedirectURI, a loopback address
+	// this host cannot receive.
+	LoopbackRedirect bool
 }
 
 // secret is the value the .age file holds: a bearer token, or an OAuth2 client
@@ -152,6 +155,7 @@ func (s MCPCredentialSpec) CredentialFile() (*CredentialFile, error) {
 		strategy.Registration = o.Registration
 		strategy.ClientMetadataDocument = o.ClientMetadataDocument
 		strategy.RedirectURI = o.RedirectURI
+		strategy.LoopbackRedirect = o.LoopbackRedirect
 	}
 	cf := &CredentialFile{
 		Description: s.Description,
