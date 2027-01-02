@@ -19,6 +19,7 @@ Parts of my coding agent harness, shared for inspiration and reuse.
 - [logging](logging): keeps recent log lines in memory, renders them into a fenced block a chat surface cannot break, and leaves a crashed run's last lines on disk for the next start.
 - [storage](storage): opens a SQLite database from numbered migration files, with one pinned connection and file locks that another open in the same process cannot drop.
 - [toolpolicy](toolpolicy): decides which tools a profile declares to the model, which a script may call, and which stay hidden, with per-surface overrides.
+- [mcpauth](mcpauth): discovers an MCP server's OAuth setup and registers a client for it, from a published metadata document or by dynamic registration.
 
 ## JavaScript
 
