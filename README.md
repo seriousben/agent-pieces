@@ -18,6 +18,7 @@ Parts of my coding agent harness, shared for inspiration and reuse.
 - [imageutil](imageutil): fits an image to a vision model's dimension and payload limits, reading the format from its bytes.
 - [logging](logging): keeps recent log lines in memory, renders them into a fenced block a chat surface cannot break, and leaves a crashed run's last lines on disk for the next start.
 - [storage](storage): opens a SQLite database from numbered migration files, with one pinned connection and file locks that another open in the same process cannot drop.
+- [toolpolicy](toolpolicy): decides which tools a profile declares to the model, which a script may call, and which stay hidden, with per-surface overrides.
 
 ## JavaScript
 
